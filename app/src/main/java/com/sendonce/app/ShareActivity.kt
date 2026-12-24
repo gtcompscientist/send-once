@@ -244,6 +244,7 @@ class ShareActivity : ComponentActivity() {
                         }
                         item {
                             ListItem(
+                                colors = rowColors(),
                                 headlineContent = { Text("Other app…") },
                                 supportingContent = { Text("Open the Android share sheet") },
                                 modifier = Modifier.clickable {

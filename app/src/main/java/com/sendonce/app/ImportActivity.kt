@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
@@ -125,7 +127,7 @@ class ImportActivity : ComponentActivity() {
 
     @Composable
     private fun Introduction() = Column(
-        Modifier.padding(16.dp), Arrangement.spacedBy(16.dp),
+        Modifier.verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.spacedBy(16.dp),
     ) {
         Text(
             "Android shows other apps' contacts and chats only to the default home app. To read " +
@@ -168,6 +170,7 @@ class ImportActivity : ComponentActivity() {
             }, key = { it.destination.id }) { shortcut ->
                 val isAdded = shortcut.destination.key in added
                 ListItem(
+                    colors = rowColors(),
                     headlineContent = { Text(shortcut.destination.label) },
                     supportingContent = { Text(shortcut.appLabel) },
                     leadingContent = {

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
@@ -20,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -38,6 +40,10 @@ fun AppTheme(content: @Composable () -> Unit) {
     }
     MaterialTheme(colors, content = content)
 }
+
+/** Lets the sheet or dialog behind a row show through. */
+@Composable
+fun rowColors() = ListItemDefaults.colors(containerColor = Color.Transparent)
 
 /** Loads an icon off the main thread. */
 @Composable
@@ -65,6 +71,7 @@ fun DestinationRow(
     val app = appLabel(LocalContext.current, destination.packageName) ?: "App not installed"
     val recipients = destination.recipients.joinToString()
     ListItem(
+        colors = rowColors(),
         headlineContent = { Text(destination.label) },
         supportingContent = { Text(if (recipients.isEmpty()) app else "$recipients · $app") },
         leadingContent = {

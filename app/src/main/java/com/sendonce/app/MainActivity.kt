@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -43,6 +44,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -171,6 +173,7 @@ private fun OriginalsSetting(store: Store, version: Int, changed: () -> Unit) {
             Originals.KEEP to "Keep",
         )) {
             ListItem(
+                colors = rowColors(),
                 headlineContent = { Text(text) },
                 leadingContent = { RadioButton(value == current, onClick = null) },
                 modifier = Modifier.clickable {
@@ -213,6 +216,7 @@ private fun CopiesSetting(store: Store, version: Int, changed: () -> Unit) {
         if (copies > 0) {
             val size = Formatter.formatShortFileSize(context, Outbox.sizeBytes(context))
             ListItem(
+                colors = rowColors(),
                 headlineContent = { Text("Waiting to be deleted: $copies ($size)") },
                 trailingContent = {
                     TextButton(onClick = {
@@ -286,6 +290,7 @@ private fun EmailDialog(cancel: () -> Unit, add: (Destination) -> Unit) {
                             )
                         },
                         isError = !valid,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                     )
                 }
                 item {
@@ -296,6 +301,7 @@ private fun EmailDialog(cancel: () -> Unit, add: (Destination) -> Unit) {
                 }
                 items(apps.orEmpty()) {
                     ListItem(
+                        colors = rowColors(),
                         headlineContent = { Text(it.appLabel) },
                         leadingContent = { RadioButton(it == app, onClick = null) },
                         modifier = Modifier.clickable { chosenPackage = it.packageName },
@@ -327,6 +333,7 @@ private fun AppDialog(cancel: () -> Unit, add: (Destination) -> Unit) {
                     }) { app ->
                         val destination = Destination(app.label, app.packageName, app.className)
                         ListItem(
+                            colors = rowColors(),
                             headlineContent = { Text(app.label) },
                             supportingContent = { if (app.appLabel != app.label) Text(app.appLabel) },
                             leadingContent = {
